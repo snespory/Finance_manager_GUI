@@ -1,0 +1,52 @@
+.body, .scroll-pane {
+    -fx-background-color: "#525252";
+ }
+
+.hbox {
+    -fx-alignment: center;
+    -fx-spacing: 10px;
+    -fx-padding: 5px;
+}
+
+.bottom-button-box {
+    -fx-alignment: center;
+    -fx-spacing: 10px;
+    -fx-padding: 20px;
+}
+
+.button {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: "#ffffff";
+    -fx-background-color: "#3B3B3B";
+    -fx-border-color: "#3B3B3B";
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 10px 20px;
+}
+
+.label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: "#ffffff";
+}
+
+.text-field {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: "#ffffff";
+    -fx-background-color: "#3B3B3B";
+    -fx-border-color: "#3B3B3B";
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 10px 20px;
+}
+
+.top-label {
+    -fx-font-size: 32px;
+    -fx-padding: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: "#ffffff";
+    -fx-text-alignment: center;}

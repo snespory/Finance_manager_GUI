@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.controlsfx.control.CheckComboBox?>
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="cz.cuni.mff.nesporys.GUIFinanceManager.Vault"
+            prefWidth="1024.0" prefHeight="768.0"
+            fitToWidth="true"
+            fitToHeight="true"
+            stylesheets="/vault.css">
+    <HBox styleClass="body" minWidth="1022" minHeight="766" maxWidth="Infinity" maxHeight="Infinity">
+        <VBox minWidth="200" spacing="50.0" styleClass="sidebar">
+            <VBox styleClass="sidebar-header">
+                <Label fx:id="usernameLabel"/>
+                <Label fx:id="balanceLabel"/>
+                <Label text="Savings Goal Progress:"/>
+                <Label fx:id="savingsGoalLabel"/>
+            </VBox>
+            <VBox spacing="10.0" alignment="CENTER">
+                <Button minWidth="150" text="Add Record" onAction="#addRecord"/>
+                <Button minWidth="150" text="Edit Record" onAction="#editRecord"/>
+                <Button minWidth="150" text="Delete Record" onAction="#deleteRecord"/>
+                <Button minWidth="150" text="Add Currency" onAction="#addCurrency"/>
+                <Button minWidth="150" text="Add Category" onAction="#addCategory"/>
+                <Button minWidth="150" text="Set Savings Goal" onAction="#setSavingsGoal"/>
+                <Button minWidth="150" text="Logout" onAction="#logout"/>
+            </VBox>
+        </VBox>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" minWidth="800">
+            <Tab fx:id="recordsTab" text="Records">
+                <VBox spacing="10.0" styleClass="data-tab">
+                    <HBox alignment="CENTER" spacing="5.0">
+                        <DatePicker maxWidth="100" fx:id="dateFromField"/>
+                        <DatePicker maxWidth="100" fx:id="dateToField"/>
+                        <CheckComboBox fx:id="categoryField"/>
+                        <Button styleClass="button" text="Filter" onAction="#filter"/>
+                        <Button styleClass="button" text="Export" onAction="#export"/>
+                    </HBox>
+                    <TableView fx:id="recordsTable">
+                        <columns>
+                            <TableColumn fx:id="nameColumn" text="Name"/>
+                            <TableColumn fx:id="amountColumn" text="Amount"/>
+                            <TableColumn fx:id="currencyColumn" text="Currency"/>
+                            <TableColumn fx:id="dateColumn" text="Date"/>
+                            <TableColumn fx:id="categoryColumn" text="Category"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </Tab>
+            <Tab text="Monthly Overview">
+                <VBox spacing="10.0" styleClass="data-tab">
+                    <HBox styleClass="overview-header" spacing="10.0" alignment="CENTER">
+                        <Label fx:id="totalSpent"/>
+                        <Label fx:id="totalAcquired"/>
+                        <Label fx:id="totalThisMonth"/>
+                    </HBox>
+                    <HBox styleClass="overview-header" spacing="10.0" alignment="CENTER">
+                        <Label text="Records this month:"/>
+                    </HBox>
+                    <TableView fx:id="overviewTable">
+                        <columns>
+                            <TableColumn fx:id="overviewNameColumn" text="Name"/>
+                            <TableColumn fx:id="overviewAmountColumn" text="Amount"/>
+                            <TableColumn fx:id="overviewCurrencyColumn" text="Currency"/>
+                            <TableColumn fx:id="overviewDateColumn" text="Date"/>
+                            <TableColumn fx:id="overviewCategoryColumn" text="Category"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+            <Tab text="Currencies">
+                <VBox spacing="10.0" styleClass="data-tab">
+                    <HBox styleClass="overview-header" spacing="10.0" alignment="CENTER">
+                        <Label text="Supported currencies:"/>
+                    </HBox>
+                    <ListView fx:id="currenciesList" maxHeight="475"/>
+                </VBox>
+            </Tab>
+            <Tab text="Categories">
+                <VBox spacing="10.0" styleClass="data-tab">
+                    <HBox styleClass="overview-header" spacing="10.0" alignment="CENTER">
+                        <Label text="Supported categories:"/>
+                    </HBox>
+                    <ListView fx:id="categoriesList" maxHeight="475"/>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </HBox>
+</ScrollPane>

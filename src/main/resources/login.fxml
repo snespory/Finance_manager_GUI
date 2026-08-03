@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="cz.cuni.mff.nesporys.GUIFinanceManager.Login"
+            prefWidth="1024.0" prefHeight="768.0"
+            fitToWidth="true"
+            stylesheets="/login.css">
+    <VBox alignment="CENTER" styleClass="body" minWidth="1022" minHeight="766" maxWidth="Infinity" maxHeight="Infinity">
+        <HBox styleClass="hbox">
+            <Label fx:id="topLabel" text="Welcome to Finance Manager" styleClass="top-label"/>
+        </HBox>
+
+        <HBox fx:id="topButtonBox" styleClass="hbox">
+            <Button styleClass="button" onAction="#changeScene" text="Login"/>
+            <Button styleClass="button" onAction="#changeScene" text="Create Account"/>
+        </HBox>
+
+        <HBox fx:id="usernameBox" styleClass="hbox" visible="false">
+            <Label styleClass="label" text="Username:"/>
+            <TextField styleClass="text-field" fx:id="usernameField"/>
+        </HBox>
+
+        <HBox fx:id="passwordBox" styleClass="hbox" visible="false">
+            <Label styleClass="label" text="Password:"/>
+            <PasswordField styleClass="text-field" fx:id="passwordField"/>
+        </HBox>
+
+        <HBox fx:id="passwordAgainBox" styleClass="hbox" visible="false">
+            <Label styleClass="label" text="Password:"/>
+            <PasswordField styleClass="text-field" fx:id="passwordAgainField"/>
+        </HBox>
+
+        <HBox fx:id="bottomButtonBox" styleClass="hbox, bottom-button-box" visible="false">
+            <Button styleClass="button" fx:id="finalButton" onAction="#login" text="Login"/>
+            <Button styleClass="button" onAction="#changeScene" text="Back"/>
+        </HBox>
+    </VBox>
+</ScrollPane>
